@@ -1,0 +1,116 @@
+/* ============================================
+   Customize Component - Additional Styles
+   ============================================ */
+
+/* Loading spinner animation */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Smooth image transitions */
+.preview-image-enter {
+  opacity: 0;
+  transform: scale(0.95) translateY(8px);
+}
+
+.preview-image-enter-active {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.preview-image-exit {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.preview-image-exit-active {
+  opacity: 0;
+  transform: scale(0.95) translateY(-6px);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dress thumbnail hover effect */
+.dress-thumbnail-btn {
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.dress-thumbnail-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.dress-thumbnail-btn:hover::after {
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+.dress-thumbnail-btn.active::after {
+  border-color: #1a1a1a;
+}
+
+/* Skin tone button glow */
+.skin-btn-glow {
+  box-shadow: 0 0 0 2px rgba(26, 26, 26, 0.1);
+}
+
+.skin-btn-glow.active {
+  box-shadow: 0 0 0 3px #1a1a1a, 0 0 0 6px rgba(26, 26, 26, 0.1);
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .customize-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .mannequin-stage {
+    height: 420px !important;
+  }
+}
+
+/* API status indicator */
+.api-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: #f0f0f0;
+}
+
+.api-status.online {
+  background: #e6f4ea;
+  color: #1e7e34;
+}
+
+.api-status.offline {
+  background: #fce8e6;
+  color: #c62828;
+}
+
+.api-status .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.api-status.online .dot {
+  background: #1e7e34;
+}
+
+.api-status.offline .dot {
+  background: #c62828;
+  animation: pulse-dot 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
